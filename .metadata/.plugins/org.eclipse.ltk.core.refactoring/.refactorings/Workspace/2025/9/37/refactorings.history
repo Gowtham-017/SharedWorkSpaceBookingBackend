@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.workspace.Controller.WorkspaceController&apos; to &apos;Controller&apos;&#x0D;&#x0A;- Original project: &apos;Workspace&apos;&#x0D;&#x0A;- Original element: &apos;com.workspace.Controller.WorkspaceController&apos;&#x0D;&#x0A;- Renamed element: &apos;com.workspace.Controller.Controller&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;WorkspaceController&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.workspace.Controller{WorkspaceController.java[WorkspaceController" matchStrategy="1" name="Controller" qualified="false" references="true" similarDeclarations="false" stamp="1757769493697" textual="false" version="1.0"/>
+</session>

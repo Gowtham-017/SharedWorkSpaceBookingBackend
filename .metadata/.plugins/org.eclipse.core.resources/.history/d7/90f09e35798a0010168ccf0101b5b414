@@ -1,0 +1,14 @@
+package com.auth.security;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CurrentUserUtil {
+	
+    private UserClient userClient;
+
+    public CurrentUserUtil(UserClient userClient) {
+        this.userClient = userClient;
+    }
+
+   
+}

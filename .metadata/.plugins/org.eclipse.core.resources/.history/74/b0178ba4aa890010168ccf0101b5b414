@@ -1,0 +1,5 @@
+package com.ey.Clients;
+
+public class UserFeignClient {
+
+}

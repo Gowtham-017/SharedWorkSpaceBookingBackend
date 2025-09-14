@@ -1,0 +1,68 @@
+package com.workspace.Service;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.workspace.Model.Slot;
+import com.workspace.Model.Workspace;
+import com.workspace.Model.BookingStatus;
+import com.workspace.Repository.SlotRepository;
+import com.workspace.Repository.WorkspaceRepository;
+
+@Service
+public class BookingService {
+
+    @Autowired
+    private SlotRepository slotRepo;
+
+    @Autowired
+    private WorkspaceRepository workspaceRepo;
+
+    // ------------------ Booking Logic ------------------
+
+    public boolean bookSlots(Long userId, Long workspaceId, LocalDate day, LocalTime startTime, int numberOfSlots) {
+        Workspace ws = workspaceRepo.findById(workspaceId)
+                .orElseThrow(() -> new RuntimeException("Workspace not found"));
+
+        List<Slot> slots = slotRepo.findByWorkspaceAndDayAndStartTimeGreaterThanEqualOrderByStartTimeAsc(
+                ws, day, startTime);
+
+        if (slots.size() < numberOfSlots || slots.stream().limit(numberOfSlots).anyMatch(s -> !s.isAvailable()))
+            return false;
+
+        slots.stream().limit(numberOfSlots).forEach(s -> s.book(userId));
+        slotRepo.saveAll(slots.stream().limit(numberOfSlots).toList());
+        return true;
+    }
+
+    public boolean cancelSlots(Long workspaceId, LocalDate day, LocalTime startTime, int numberOfSlots) {
+        Workspace ws = workspaceRepo.findById(workspaceId)
+                .orElseThrow(() -> new RuntimeException("Workspace not found"));
+
+        List<Slot> slots = slotRepo.findByWorkspaceAndDayAndStartTimeGreaterThanEqualOrderByStartTimeAsc(
+                ws, day, startTime);
+
+        if (slots.size() < numberOfSlots) return false;
+
+        slots.stream().limit(numberOfSlots).forEach(Slot::cancel);
+        slotRepo.saveAll(slots.stream().limit(numberOfSlots).toList());
+        return true;
+    }
+
+    public List<Slot> getSlotsByWorkspace(Long workspaceId) {
+        Workspace ws = workspaceRepo.findById(workspaceId)
+                .orElseThrow(() -> new RuntimeException("Workspace not found"));
+        return slotRepo.findByWorkspace(ws);
+    }
+
+    public boolean checkSlotAvailability(Long workspaceId, LocalDate day, LocalTime startTime) {
+        Workspace ws = workspaceRepo.findById(workspaceId)
+                .orElseThrow(() -> new RuntimeException("Workspace not found"));
+        return slotRepo.findByWorkspaceAndDayAndStartTime(ws, day, startTime)
+                       .map(Slot::isAvailable)
+                       .orElse(false);
+    }
+}
+

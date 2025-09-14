@@ -1,0 +1,24 @@
+package com.user.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.user.Model.User;
+import com.user.dto.UserDto;
+
+public interface UserService {
+	
+	User updateUser(Long id, User user);
+	
+	void deleteUser(Long id);
+	
+	List<User> getAllUsers();
+	
+	Optional<User> getUserById(Long id);
+
+	User addUser(User user);
+
+
+	User updateUserDetails(Long id, UserDto updateDTO);
+
+}

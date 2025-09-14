@@ -1,0 +1,38 @@
+package com.user.dto;
+
+public class UserDto {
+    private String name;
+    private String phone;
+    private String designation;
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getPhone() {
+		return phone;
+	}
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+	public String getDesignation() {
+		return designation;
+	}
+	public void setDesignation(String designation) {
+		this.designation = designation;
+	}
+	public UserDto(String name, String phone, String designation) {
+		super();
+		this.name = name;
+		this.phone = phone;
+		this.designation = designation;
+	}
+	public UserDto() {
+		super();
+	}
+    
+    
+
+   
+}
